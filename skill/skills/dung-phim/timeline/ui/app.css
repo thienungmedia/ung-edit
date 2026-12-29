@@ -223,4 +223,4 @@ input[type=range]{accent-color:var(--coral)}input[type=checkbox]{accent-color:va
 @media (max-width:1000px){[data-act=start],[data-act=end],#tl-toolbar>.mono,#zoom{display:none}.tc.big{font-size:18px}}
 
 /* Ưng Edit */
-.brand,#proj-name,#btn-export,#live{display:none!important}#program{flex:1}
+:root{--coral:#5fd0a0!important}.brand,#proj-name,#btn-export,#live{display:none!important}#program{flex:1}

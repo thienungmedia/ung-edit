@@ -60,6 +60,7 @@ def patch_ui(rel, s):
     if rel.endswith("index.html"):
         s, n = re.subn(r'\s*<section id="source".*?</section>\s*<div class="vsplit" data-split="source"></div>', "", s, flags=re.S); m = re.subn(r'\s*<button id="btn-replay".*?</button>', "", s, flags=re.S); s = m[0]
         if n != 1 or m[1] != 1: sys.exit("timeline index.html changed")
+        r('<script src="/player.js"></script>', '<script async src="/player.js"></script>')
         r('<b class="tag after">ĐÃ DỰNG</b>', ""); r("THÀNH PHẨM <span", "XEM TRƯỚC <span"); s = s.replace('<script src="/ui/replay.js"></script>', "")
     elif rel.endswith("app.js"):
         s, n = re.subn(r"// -+ replay: watch the edit being built.*?(?=// -+ menus)", "", s, flags=re.S)
@@ -68,7 +69,7 @@ def patch_ui(rel, s):
         r("function zoomFit() {", "let zoomed = false;\nnew ResizeObserver(() => { if (!zoomed && clips.length && $('#tl-scroll').clientWidth) { zoomFit(); render(); } }).observe($('#tl-scroll'));\nfunction zoomFit() {"); s, n = re.subn(r"(function setZoom\([^)]*\) \{)", r"\1 zoomed = true;", s)
         s = re.sub(r"\nwindow\.__tl = \{[^\n]*", "", s)
         if n != 1 or "replay" in s.lower().replace("replaystate", ""): sys.exit("timeline app.js: replay code left")
-    elif rel.endswith("app.css"): s = "\n".join(l for l in s.split("\n") if "replay" not in l) +  "\n/* Ưng Edit */\n.brand,#proj-name,#btn-export,#live{display:none!important}#program{flex:1}\n"
+    elif rel.endswith("app.css"): s = "\n".join(l for l in s.split("\n") if "replay" not in l) +  "\n/* Ưng Edit */\n:root{--coral:#5fd0a0!important}.brand,#proj-name,#btn-export,#live{display:none!important}#program{flex:1}\n"
     return s
 def patch_server(s):
     def r(x, y):

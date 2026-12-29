@@ -64,6 +64,11 @@ if (!done(V + "/whisper")) {
 }
 // Model dùng chung
 fs.mkdirSync(COMMON + "/models", { recursive: true });
+// Windows sạch không có sẵn thư viện chạy Visual C++: đặt bản có chữ ký của Microsoft cạnh từng công cụ cần nó
+if (WIN) {
+  const f = await dl("https://files.pythonhosted.org/packages/98/33/be9ef68901200813fc174a06758b4ae48ca4eb58fa783280dd879d5fd048/msvc_runtime-14.51.36231-cp312-cp312-win_amd64.whl", "msvc-runtime.whl", "89f70d1a37bb64164cdb09d02dd82d6b1400e1310be2995b4ed5a9f23efe2222"), t = fresh(D + "/x-msvc"); x("unzip", ["-q", f, "-d", t]); const r = t + "/msvc_runtime-14.51.36231.data/data/Scripts/";
+  for (const d of ["/whisper", "/python", "/hf/node_modules/onnxruntime-node/bin/napi-v3/win32/x64"]) for (const n of ["msvcp140.dll", "msvcp140_1.dll", "vcomp140.dll", "vcruntime140.dll", "vcruntime140_1.dll"]) if (!fs.existsSync(V + d + "/" + n)) fs.copyFileSync(r + n, V + d + "/" + n);
+}
 const m = COMMON + "/models/ggml-large-v3-turbo-q5_0.bin"; if (!fs.existsSync(m)) fs.renameSync(await dl("https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo-q5_0.bin", "turbo-q5.bin", "394221709cd5ad1f40c46e6031ca61bce88931e6e088c188294c6d5a55ffa7e2"), m);
 const u = COMMON + "/models/u2net_human_seg.onnx"; if (!fs.existsSync(u)) fs.renameSync(await dl("https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net_human_seg.onnx", "u2net.onnx", "01eb6a29a5c4d8edb30b56adad9bb3a2a0535338e480724a213e0acfd2d1c73c"), u);
 // Lệnh gọn trong bin/

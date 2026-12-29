@@ -7,3 +7,4 @@
 - Phông Be Vietnam Pro, Playfair Display, Anton (SIL OFL 1.1)
 Ưng Edit điều khiển Claude Code do người dùng tự cài và tự đăng nhập. Ưng Edit không phải sản phẩm của Anthropic.
 - HyperFrames được chỉnh một dòng: trình xem trước chỉ mở trên 127.0.0.1.
+- Thư viện chạy Microsoft Visual C++ (bản phân phối lại của Microsoft), chỉ có trong bản Windows.

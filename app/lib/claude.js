@@ -30,7 +30,7 @@ function describe(name, i = {}) { // tên công cụ -> câu tiếng Việt
   if (name === "WebSearch") return `Tìm trên mạng: ${String(i.query || "").slice(0, 70)}`; if (name === "WebFetch") return "Đọc một trang web"; if (/Todo|Task/.test(name)) return null;
   if (name === "Bash" || name === "PowerShell") {
     for (const [r, t] of [[/transcribe\.py/, "Nghe và chép lời"], [/prep\.py/, "Chuẩn bị clip: tách tiếng, nghe lời, tìm điểm cắt"], [/matte\.py|remove-background/, "Tách người khỏi nền"], [/event_scan|event_cut/, "Xem và chọn cảnh"], [/mapscene|map3d|outline\.py|bake\.mjs/, "Dựng bản đồ"], [/music\.py|bgm_loop|media-use/, "Làm nhạc nền"], [/\bhf (check|lint)/, "Kiểm tra lỗi"], [/\bhf snapshot/, "Chụp khung hình để xem lại"], [/\bhf render/, "Dựng thử"], [/\bhf (catalog|add)/, "Lấy hiệu ứng có sẵn"], [/build\w*\.py|film\.py/, "Dựng các lớp chữ và hình"], [/ffprobe/, "Đo thông số clip"], [/ffmpeg/, "Xử lý hình và tiếng"]]) if (r.test(c)) return t;
-    return i.description ? String(i.description).slice(0, 90) : "Chạy một bước xử lý";
+    return /[à-ỹđ]/i.test(i.description || "") ? String(i.description).slice(0, 90) : "Chạy một bước xử lý";
   }
   return name.replace(/^mcp__/, "");
 }
