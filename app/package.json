@@ -1,7 +1,8 @@
 {
   "name": "ung-edit",
   "productName": "Ung Edit",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "pack": 3,
   "description": "Dựng phim nhanh bằng AI",
   "author": "Thiên Ưng Media",
   "main": "main.js",

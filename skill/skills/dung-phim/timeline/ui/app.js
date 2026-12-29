@@ -785,6 +785,8 @@ async function save(force) {
   } catch (e) { needsReload = needsReload || wasReload; s.className = 'badge err'; s.textContent = 'Lỗi lưu: ' + e.message; }
   saving = false;
 }
+// app hỏi lưu nốt trước khi đóng timeline
+addEventListener('message', async (e) => { if (e.data !== 'ung-save' || e.source !== window.parent) return; clearTimeout(saveTimer); for (let i = 0; i < 30 && (dirty || saving) && !conflict; i++) { if (!saving) await save(true); if (dirty || saving) await new Promise((r) => setTimeout(r, 100)); } e.source.postMessage('ung-saved', '*'); });
 function showConflict(msg) {
   conflict = true;
   const b = $('#offline'); b.innerHTML = esc(msg || 'File vừa được thay đổi ở chỗ khác.') + ' <button onclick="location.reload()">Tải lại</button>'; b.classList.remove('hidden');

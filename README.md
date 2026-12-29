@@ -25,6 +25,7 @@ Chỉ tải từ trang này. Mã kiểm tra SHA-256 nằm trong ghi chú của t
 - 28 mẫu chuyển động xem trước được
 - Nhớ gu của bạn, riêng theo từng tài khoản Claude, lưu trên máy bạn
 - Chỉnh tay trên timeline
+- Thêm cả thư mục source một lần; kéo file vào khung chat để đính kèm theo tin nhắn
 - Xuất 720p/1080p/4K; 25/30/60 hình/giây; H.264, H.265, ProRes, ProRes nền trong suốt
 - Tự báo khi có kỹ năng, mẫu, giao diện mới; gói cập nhật có chữ ký số
 

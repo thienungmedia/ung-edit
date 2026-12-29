@@ -7,6 +7,12 @@ function safeName(n) { let s = String(n || "").normalize("NFC").replace(/[<>:"/\
 function freeDir(root, name) { const b = safeName(name); let d = path.join(root, b), k = 2; while (fs.existsSync(d)) d = path.join(root, `${b} (${k++})`); return d; }
 const VIDEO_EXT = /\.(mp4|mov|m4v|mkv|webm|avi|mts|mxf)$/i, AUDIO_EXT = /\.(mp3|wav|m4a|aac|flac|ogg)$/i, IMAGE_EXT = /\.(png|jpe?g|webp|svg|heic)$/i;
 const kindOf = (f) => (VIDEO_EXT.test(f) ? "video" : AUDIO_EXT.test(f) ? "audio" : IMAGE_EXT.test(f) ? "image" : "other");
+// Mở thư mục thành danh sách clip, ảnh, nhạc bên trong (cả thư mục con). File lẻ giữ nguyên để báo nếu không dùng được.
+async function expand(paths, max = 3000) {
+  const out = [], put = (f, size) => { if (out.length >= max) throw new Error(`Thư mục có hơn ${max} file. Chọn thư mục nhỏ hơn giúp mình.`); out.push({ path: f, name: path.basename(f), kind: kindOf(f), size }); };
+  const dir = async (d) => { const es = await fs.promises.readdir(d, { withFileTypes: true }); es.sort((a, b) => a.name.localeCompare(b.name, "vi", { numeric: true })); for (const e of es) { if (e.name.startsWith(".")) continue; const f = path.join(d, e.name); if (e.isDirectory()) await dir(f); else if (e.isFile() && kindOf(f) !== "other") put(f, (await fs.promises.stat(f)).size); } };
+  for (const p of paths) { const st = await fs.promises.stat(p); if (st.isDirectory()) await dir(p); else if (st.isFile()) put(p, st.size); } return out;
+}
 class Store {
   constructor(root) { this.root = root; fs.mkdirSync(root, { recursive: true }); this.index = new Map(); this.scan(); }
   scan() {
@@ -39,6 +45,6 @@ class Store {
     }
     const ok = added.filter((x) => !x.skipped); if (ok.length) this.update(id, (v) => { v.sources.push(...ok); }); return added;
   }
-  removeSource(id, name) { const f = path.join(this.dir(id), "source", path.basename(name)); this.update(id, (v) => { v.sources = v.sources.filter((s) => s.name !== name); }); return f; }
+  removeSource(id, name) { const f = path.join(this.dir(id), "source", path.basename(name)); this.update(id, (v) => { const i = v.sources.findIndex((s) => s.name === name); if (i >= 0 && i < (v.sentSources || 0)) v.sentSources--; v.sources = v.sources.filter((s) => s.name !== name); }); return f; }
 }
-module.exports = { Store, safeName, kindOf, read, write };
+module.exports = { Store, expand, safeName, kindOf, read, write };

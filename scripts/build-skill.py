@@ -66,6 +66,7 @@ def patch_ui(rel, s):
         s, n = re.subn(r"// -+ replay: watch the edit being built.*?(?=// -+ menus)", "", s, flags=re.S)
         if n != 1: sys.exit("timeline app.js changed")
         r(" stopReplay();", ""); r(" if (replaying) replayFrame();", ""); r(", ['Xem Claude dựng lại', startReplay]", ""); r(", replaying = false;", ";"); r(" + (replaying ? ' replay' : '')", ""); r("(playing || replaying)", "playing")
+        r("function showConflict(msg) {", "// app hỏi lưu nốt trước khi đóng timeline\naddEventListener('message', async (e) => { if (e.data !== 'ung-save' || e.source !== window.parent) return; clearTimeout(saveTimer); for (let i = 0; i < 30 && (dirty || saving) && !conflict; i++) { if (!saving) await save(true); if (dirty || saving) await new Promise((r) => setTimeout(r, 100)); } e.source.postMessage('ung-saved', '*'); });\nfunction showConflict(msg) {")
         r("function zoomFit() {", "let zoomed = false;\nnew ResizeObserver(() => { if (!zoomed && clips.length && $('#tl-scroll').clientWidth) { zoomFit(); render(); } }).observe($('#tl-scroll'));\nfunction zoomFit() {"); s, n = re.subn(r"(function setZoom\([^)]*\) \{)", r"\1 zoomed = true;", s)
         s = re.sub(r"\nwindow\.__tl = \{[^\n]*", "", s)
         if n != 1 or "replay" in s.lower().replace("replaystate", ""): sys.exit("timeline app.js: replay code left")
