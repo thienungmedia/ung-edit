@@ -113,7 +113,7 @@ def scan(p, rel):
         if m: bad.append(f"{rel}:{i}: {m[0]}")
 walk(D, scan)
 dang = []
-walk(D, lambda p, rel: rel.endswith("three-logo.js") or dang.extend(f"{rel}: {m}" for m in re.findall(r"(?:lessons\.md|\w+\.sh\b|(?<!_)sfx\.py|do_vap|broll_(?:search|fetch)|plugin-cli|local_hf|HF_CLI)", open(p, encoding="utf-8").read())))
+walk(D, lambda p, rel: rel.endswith("three-logo.min.js") or dang.extend(f"{rel}: {m}" for m in re.findall(r"(?:lessons\.md|\w+\.sh\b|(?<!_)sfx\.py|do_vap|broll_(?:search|fetch)|plugin-cli|local_hf|HF_CLI)", open(p, encoding="utf-8").read())))
 if dang: print("CÒN TRỎ TỚI FILE ĐÃ BỎ:\n " + "\n ".join(sorted(set(dang))))
 if bad: shutil.rmtree(OUT); sys.exit("DỪNG, còn dữ liệu riêng:\n" + "\n".join(bad[:60]))
 print("skill sạch:", OUT)
