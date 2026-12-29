@@ -1,0 +1,30 @@
+appId: vn.thienungmedia.ungedit
+productName: Ưng Edit
+copyright: © 2026 Thiên Ưng Media
+electronVersion: 45.8.2
+directories: { output: ../dist, buildResources: build }
+files: [main.js, preload.js, package.json, "lib/**", "renderer/**", "assets/**"]
+npmRebuild: false
+extraResources:
+  - { from: ../vendor/common, to: vendor-common, filter: ["**/*"] }
+  - { from: ../skill, to: skill, filter: ["**/*"] }
+  - { from: ../templates, to: templates, filter: ["**/*"] }
+  - { from: ../NOTICE.md, to: NOTICE.md }
+mac:
+  target: [{ target: dmg, arch: [arm64] }]
+  category: public.app-category.video
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  icon: build/icon.png
+  artifactName: Ung-Edit-${version}-mac-arm64.${ext}
+  extraResources: [{ from: ../vendor/mac-arm64, to: vendor, filter: ["**/*"] }]
+dmg: { title: "Ung Edit ${version}", format: ULFO, writeUpdateInfo: false }
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  executableName: UngEdit
+  icon: build/icon.png
+  artifactName: Ung-Edit-${version}-windows-x64.${ext}
+  extraResources: [{ from: ../vendor/win-x64, to: vendor, filter: ["**/*"] }]
+nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, createDesktopShortcut: true, shortcutName: Ưng Edit, differentialPackage: false, deleteAppDataOnUninstall: false }
+publish: null

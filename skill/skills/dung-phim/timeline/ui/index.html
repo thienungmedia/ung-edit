@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Ưng Edit</title>
+<link rel="stylesheet" href="/ui/app.css" />
+<script src="/player.js"></script>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app">
+  <header id="top-bar">
+    <div class="brand"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Ưng <span>Edit</span></div>
+    <nav><button data-menu="file">Tệp</button><button data-menu="edit">Sửa</button><button data-menu="clip">Clip</button><button data-menu="view">Xem</button></nav>
+    <div id="proj-name"></div>
+    <div class="spacer"></div>
+    <label class="chk"><input type="checkbox" id="autosave" checked /> Tự lưu</label>
+    <span id="save-state" class="badge">Đã lưu</span>
+    <button id="btn-save" title="Lưu (⌘S)">Lưu</button>
+    <button id="btn-help" title="Phím tắt">?</button>
+    <button id="btn-export" class="primary" title="Xuất video MP4">Xuất video</button>
+  </header>
+
+  <div id="upper">
+    <section id="fx" class="panel">
+      <div class="panel-tab"><button data-tab="log" class="on">Các lớp</button><button data-tab="fx">Hiệu ứng</button><span class="spacer"></span><span id="log-count" class="live"></span></div>
+      <div id="log-body"></div>
+      <div id="fx-body" style="display:none"></div>
+    </section>
+    <div class="vsplit" data-split="fx"></div>
+    <section id="program" class="panel">
+      <div class="panel-tab">XEM TRƯỚC <span id="live" class="live">✓ Đã dựng xong</span><span class="spacer"></span><span id="preview-state" class="badge dim"></span><span id="pm-tc" class="mono dim">00:00:00:00</span></div>
+      <div id="monitor"><div id="player-holder"><img id="grade-frame" alt=""></div><div id="pos-handle" title="Kéo để đổi vị trí (Position). Tự hút vào giữa khung. Shift: chỉ ngang/dọc. Giữ ⌘: tắt hút"></div><div id="snap-v" class="snapg"></div><div id="snap-h" class="snapg"></div></div>
+    </section>
+  </div>
+
+  <div class="hsplit" data-split="tl"></div>
+
+  <section id="timeline" class="panel">
+    <div id="tl-toolbar">
+      <div id="tl-tc" class="tc big">00:00:00:00</div><span class="mono dim">/ <span id="pm-dur">00:00:00:00</span></span>
+      <span id="play-state">❚❚ TẠM DỪNG</span>
+      <div class="tbtns">
+        <button data-act="start" title="Về đầu (Home)">⏮</button>
+        <button data-act="prevedit" title="Điểm cắt trước (↑)">⇤</button>
+        <button data-act="back" title="Lùi 1 khung (←)">‹</button>
+        <button data-act="play" id="btn-play" title="Phát / Dừng (Space)">▶︎</button>
+        <button data-act="fwd" title="Tiến 1 khung (→)">›</button>
+        <button data-act="nextedit" title="Điểm cắt sau (↓)">⇥</button>
+        <button data-act="end" title="Về cuối (End)">⏭</button>
+      </div>
+      <div class="spacer"></div>
+      <span class="dim small" id="tl-hint"></span>
+      <div class="tools">
+        <button data-tool="select" class="on" title="Selection Tool (V)">
+          <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L16 20l-2.5 1-3.2-7.4L5 18z"/></svg></button>
+        <button data-tool="ripple" title="Ripple Edit Tool (B)">
+          <svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM10 12l6-6v4h4v4h-4v4z"/></svg></button>
+        <button data-tool="razor" title="Razor Tool (C)">
+          <svg viewBox="0 0 24 24"><path d="M3 18l9-9 3 3-9 9H3zM14 7l3-3 3 3-3 3z"/></svg></button>
+      </div>
+      <button id="btn-snap" class="tog on" title="Snap (S)">
+        <svg viewBox="0 0 24 24"><path d="M6 3v8a6 6 0 0012 0V3h-4v8a2 2 0 01-4 0V3zM6 3h4v3H6zm8 0h4v3h-4z"/></svg></button>
+      <button id="zoom-out" title="Thu nhỏ (-)">−</button>
+      <input id="zoom" type="range" min="0" max="1000" value="300" />
+      <button id="zoom-in" title="Phóng to (=)">+</button>
+      <button id="zoom-fit" title="Vừa khung (\)">Vừa</button>
+    </div>
+    <div id="tl-scroll">
+      <div id="tl-inner">
+        <div id="ruler-row"><div class="corner"></div><div id="ruler"></div></div>
+        <div id="rows"></div>
+        <div id="playhead"><div class="ph-head"></div></div>
+        <div id="snapline"></div>
+        <div id="marquee"></div>
+        <div id="cursors"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="help" class="modal hidden">
+  <div class="modal-box">
+    <h3>Phím tắt (giống Premiere Pro)</h3>
+    <table>
+      <tr><td>Space / K / L</td><td>Phát–dừng / dừng / phát</td></tr>
+      <tr><td>← →  (Shift: 5 khung)</td><td>Lùi / tiến 1 khung</td></tr>
+      <tr><td>↑ ↓</td><td>Nhảy tới điểm cắt trước / sau</td></tr>
+      <tr><td>Home / End</td><td>Về đầu / cuối</td></tr>
+      <tr><td>V / B / C</td><td>Selection / Ripple Edit / Razor</td></tr>
+      <tr><td>⌘K</td><td>Cắt clip tại đầu đọc (clip đang chọn, hoặc mọi track)</td></tr>
+      <tr><td>Q / W</td><td>Ripple trim đầu / cuối clip về đầu đọc</td></tr>
+      <tr><td>Delete</td><td>Xoá clip (để lại khoảng trống)</td></tr>
+      <tr><td>Shift + Delete</td><td>Ripple delete: xoá và kéo mọi thứ phía sau lùi lại</td></tr>
+      <tr><td>Bấm vào khoảng trống + Delete</td><td>Xoá khoảng trống, kéo phía sau lùi lại</td></tr>
+      <tr><td>Alt + kéo</td><td>Kéo không bám (tạm tắt snap)</td></tr>
+      <tr><td>S</td><td>Bật / tắt Snap</td></tr>
+      <tr><td>= / − / \</td><td>Phóng to / thu nhỏ / vừa khung</td></tr>
+      <tr><td>⌘Z / ⇧⌘Z</td><td>Hoàn tác / làm lại</td></tr>
+      <tr><td>⌘S</td><td>Lưu</td></tr>
+      <tr><td>⌘A / Esc</td><td>Chọn hết / bỏ chọn</td></tr>
+      <tr><td>⌘L</td><td>Bỏ liên kết / liên kết lại hình và tiếng của clip video</td></tr>
+      <tr><td>⌘C / ⌥⌘V</td><td>Copy hiệu ứng (chuyển động + màu) / dán vào các clip đang chọn</td></tr>
+      <tr><td>Chuột phải vào clip</td><td>Menu: bỏ liên kết, copy/dán hiệu ứng, chỉ dán màu…</td></tr>
+      <tr><td>Hàng CAMERA</td><td>Kéo ◆ để đổi thời điểm, bấm để chỉnh tiến/lùi, bấm đúp chỗ trống hoặc ＋ để thêm, Alt+bấm để xoá</td></tr>
+      <tr><td>Lớp đi theo nhóm</td><td>Video + người tách nền + giọng đi chung. Chuột phải → Tách nhóm để kéo riêng</td></tr>
+      <tr><td>⏱ trong thẻ Hiệu ứng</td><td>Bật keyframe. Đổi giá trị ở chỗ khác của đầu đọc là tạo keyframe mới. ◆ thêm/xoá, ◀ ▶ nhảy keyframe, kéo ◆ để dời, Alt+bấm ◆ để xoá</td></tr>
+      <tr><td>Kéo chữ xanh (Position, Scale…)</td><td>Chỉnh nhanh giá trị (Shift: nhanh gấp 10)</td></tr>
+      <tr><td>Kéo chấm trắng trên màn hình</td><td>Dời vị trí clip đang chọn</td></tr>
+      <tr><td>Bấm đúp thanh màu</td><td>Đặt lại giá trị đó</td></tr>
+    </table>
+    <p class="dim small">Kéo clip đè lên clip khác thì clip bên dưới bị ghi đè (Overwrite) như Premiere. Track trên cùng của video luôn hiện đè lên track dưới.</p>
+    <button onclick="document.getElementById('help').classList.add('hidden')">Đóng</button>
+  </div>
+</div>
+<div id="offline" class="hidden">Giao diện đã bị tắt (server không chạy). Video chưa tải sẵn sẽ hiện đen và thay đổi không lưu được. Nhắn Claude "mở timeline" để mở lại.</div>
+<div id="export" class="modal hidden">
+  <div class="modal-box">
+    <h3>Xuất video</h3>
+    <div class="fx-row"><label>Tên file</label><input type="text" id="ex-name" style="flex:1"><span>.mp4</span></div>
+    <div class="dim small">Lưu vào: <span id="ex-dir"></span> (không ghi đè file cũ). 1080×1920, 25 fps, âm lượng chuẩn −14 LUFS.</div>
+    <div id="ex-bar"><div id="ex-fill"></div></div>
+    <div id="ex-msg" class="small"></div>
+    <div class="ex-btns">
+      <button id="ex-go" class="primary">Bắt đầu xuất</button>
+      <button id="ex-cancel">Huỷ xuất</button>
+      <button id="ex-reveal">Mở thư mục</button>
+      <span class="spacer"></span>
+      <button id="ex-close">Đóng</button>
+    </div>
+    <p class="dim small">Có thể đóng hộp này và tiếp tục chỉnh; tiến độ hiện trên nút "Xuất video". Video xuất theo bản đã lưu lúc bấm.</p>
+  </div>
+</div>
+<div id="ctx"></div>
+<div id="toast"></div>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>

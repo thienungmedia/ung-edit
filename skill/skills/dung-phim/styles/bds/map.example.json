@@ -1,0 +1,26 @@
+{
+  "map_style": "satellite",
+  "title": { "kicker": "ĐẤT NỀN THỦ ĐỨC", "name": "Lô góc 2MT", "sub": "Long Trường, TP. Thủ Đức" },
+  "lot": {
+    "center": [106.8085, 10.8001],
+    "name": "Lô góc 2MT",
+    "label": "LÔ ĐẤT",
+    "image": "assets/map/lot-photo.jpg",
+    "image_caption": "Ảnh khoanh lô thực tế"
+  },
+  "rings_km": [1, 2],
+  "pois": [
+    { "id": "truong", "name": "Trường học (mẫu)", "at": [106.8001, 10.8052], "label": "3 phút" },
+    { "id": "benhvien", "name": "Bệnh viện (mẫu)", "at": [106.8188, 10.8079] },
+    { "id": "cho", "name": "Chợ (mẫu)", "at": [106.8147, 10.7925], "label": "5 phút đi bộ" },
+    { "id": "congvien", "name": "Công viên (mẫu)", "at": [106.7987, 10.7941] },
+    { "id": "vd3", "name": "Vành đai 3 (mẫu)", "at": [106.8230, 10.7980], "icon": "road" }
+  ],
+  "facts": [
+    { "label": "Diện tích", "value": "120 m²" },
+    { "label": "Mặt tiền", "value": "6 m" },
+    { "label": "Pháp lý", "value": "Sổ hồng riêng" },
+    { "label": "Giá bán", "value": "5,2 tỷ", "big": true }
+  ],
+  "cta": { "name": "TÊN SÀN / MÔI GIỚI", "phone": "0909 000 000", "button": "XEM ĐẤT NGAY" }
+}

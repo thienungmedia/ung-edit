@@ -1,0 +1,226 @@
+[
+ {
+  "id": "noi-chu-sau-lung",
+  "genre": "nguoi-noi",
+  "name": "Chữ sau lưng",
+  "look": "Chữ lớn đứng sau người, máy tiến chậm",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "noi-nhan-tung-tu",
+  "genre": "nguoi-noi",
+  "name": "Nhấn từng từ",
+  "look": "Từng từ đập theo lời nói, to nhỏ xen kẽ",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "noi-the-so-lieu",
+  "genre": "nguoi-noi",
+  "name": "Thẻ số liệu",
+  "look": "Mỗi con số thành một thẻ kính có đồ hoạ",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "noi-nhan-dan",
+  "genre": "nguoi-noi",
+  "name": "Nhãn dán vui",
+  "look": "Nhãn màu dập xuống, nghiêng nhẹ, trẻ trung",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "dl-chu-long-canh",
+  "genre": "du-lich",
+  "name": "Chữ lồng cảnh",
+  "look": "Cảnh nằm trong tên địa danh rồi mở ra",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "dl-the-len-may-bay",
+  "genre": "du-lich",
+  "name": "Thẻ lên máy bay",
+  "look": "Thẻ bay trượt vào, máy bay vẽ đường bay",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "dl-lich-trinh",
+  "genre": "du-lich",
+  "name": "Lịch trình từng ngày",
+  "look": "Đường đi tự vẽ, điểm đến hiện theo ngày",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "dl-chong-anh",
+  "genre": "du-lich",
+  "name": "Chồng ảnh kỷ niệm",
+  "look": "Ảnh rơi chồng lên nhau, tên viết nghiêng mềm",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "bds-ghim-vi-tri",
+  "genre": "bat-dong-san",
+  "name": "Ghim vị trí",
+  "look": "Ghim rơi xuống bản đồ, vòng khoảng cách lan ra",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "bds-khoanh-lo",
+  "genre": "bat-dong-san",
+  "name": "Khoanh lô đất",
+  "look": "Viền lô tự vẽ, kích thước và diện tích chạy số",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "bds-toa-nha",
+  "genre": "bat-dong-san",
+  "name": "Toà nhà mọc lên",
+  "look": "Từng tầng xếp chồng, đèn sáng dần, tên dự án",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "bds-bang-gia",
+  "genre": "bat-dong-san",
+  "name": "Giá nổi bật",
+  "look": "Số lăn như đồng hồ, gọn và sang",
+  "aspect": "9:16",
+  "dur": 5
+ },
+ {
+  "id": "sk-dem-nguoc",
+  "genre": "su-kien",
+  "name": "Đếm ngược khai màn",
+  "look": "3, 2, 1 rồi bung tên chương trình trong ánh đèn",
+  "aspect": "16:9",
+  "dur": 5.5
+ },
+ {
+  "id": "sk-cat-bang",
+  "genre": "su-kien",
+  "name": "Cắt băng khánh thành",
+  "look": "Dải lụa đỏ căng ngang, cắt đôi, tên hiện ra",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "sk-luoi-recap",
+  "genre": "su-kien",
+  "name": "Lưới khoảnh khắc",
+  "look": "Các khung hình chuyển nhịp nhanh, chữ ở giữa",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "sk-khach-moi",
+  "genre": "su-kien",
+  "name": "Tên khách mời",
+  "look": "Thanh tên trượt gọn, chức danh theo sau",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "cuoi-net-hoa",
+  "genre": "cuoi",
+  "name": "Nét hoa",
+  "look": "Hoa tự vẽ bằng nét mảnh, tên nghiêng mềm",
+  "aspect": "16:9",
+  "dur": 6
+ },
+ {
+  "id": "cuoi-phong-bi",
+  "genre": "cuoi",
+  "name": "Thiệp mở",
+  "look": "Phong bì mở nắp, tấm thiệp nâng lên",
+  "aspect": "16:9",
+  "dur": 6
+ },
+ {
+  "id": "cuoi-canh-hoa",
+  "genre": "cuoi",
+  "name": "Cánh hoa rơi",
+  "look": "Cánh hoa bay chậm, chữ sáng dần như nắng",
+  "aspect": "16:9",
+  "dur": 6
+ },
+ {
+  "id": "cuoi-cuon-phim",
+  "genre": "cuoi",
+  "name": "Cuộn phim ký ức",
+  "look": "Dải khung hình trôi ngang rồi dừng ở ngày cưới",
+  "aspect": "16:9",
+  "dur": 6
+ },
+ {
+  "id": "logo-ve-net",
+  "genre": "logo",
+  "name": "Vẽ nét rồi tô",
+  "look": "2D. Nét mảnh chạy theo viền, màu dâng lên",
+  "aspect": "16:9",
+  "dur": 4.5
+ },
+ {
+  "id": "logo-ha-canh",
+  "genre": "logo",
+  "name": "Chim hạ cánh",
+  "look": "2D. Chim lao vào, đuôi phim chạy ra theo",
+  "aspect": "16:9",
+  "dur": 4.5
+ },
+ {
+  "id": "logo-anh-sang",
+  "genre": "logo",
+  "name": "Ánh sáng quét",
+  "look": "2D. Nền tối, vệt sáng lướt qua làm lộ logo",
+  "aspect": "16:9",
+  "dur": 4.5
+ },
+ {
+  "id": "logo-hat-tu",
+  "genre": "logo",
+  "name": "Hạt tụ lại",
+  "look": "2D. Hàng nghìn hạt xoáy về thành logo",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "logo-vang-khoi",
+  "genre": "logo",
+  "name": "Vàng khối",
+  "look": "3D. Khối vàng xoay về mặt trước, sáng dọc cạnh",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "logo-nhua-bong",
+  "genre": "logo",
+  "name": "Nhựa bóng",
+  "look": "3D. Từng mảnh bay vào từ hai phía rồi khớp lại",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "logo-lop-giay",
+  "genre": "logo",
+  "name": "Lớp giấy",
+  "look": "3D. Nhiều lớp giấy xếp tầng, bóng đổ mềm",
+  "aspect": "16:9",
+  "dur": 5
+ },
+ {
+  "id": "logo-thep-dem",
+  "genre": "logo",
+  "name": "Thép trong đêm",
+  "look": "3D. Chỉ thấy viền sáng, rồi đèn mở lộ khối thép",
+  "aspect": "16:9",
+  "dur": 5.5
+ }
+]
