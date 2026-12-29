@@ -20,6 +20,7 @@ Chỉ tải từ trang này. Mã kiểm tra SHA-256 nằm trong ghi chú của t
 
 ## Có gì
 - Nhiều dự án, mỗi dự án nhiều video; mỗi lần sửa là một phiên bản, quay lại lúc nào cũng được
+- Chưa hiểu ý thì Claude hỏi lại ngay trong khung chat, bấm chọn hoặc tự ghi, rồi mới dựng tiếp
 - Người nói, du lịch, bất động sản, sự kiện, cưới, motion logo 2D/3D, hoặc tự ghi thể loại
 - 28 mẫu chuyển động xem trước được
 - Nhớ gu của bạn, riêng theo từng tài khoản Claude, lưu trên máy bạn

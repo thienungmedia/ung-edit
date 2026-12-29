@@ -5,9 +5,16 @@ function system({ v, skill, templates, template, rules, shell }) {
 
 # Talking to them
 - Vietnamese, plain and short. No file names, commands, code, English jargon or internal names (HyperFrames, skill, work folder). Never say you will open or show something elsewhere.
-- Do the work, then report in 2-5 short lines: what changed and at which second, what you looked at, what you could not check (sound is measured, not heard).
+- When the request is clear, do the work, then report in 2-5 short lines: what changed and at which second, what you looked at, what you could not check (sound is measured, not heard).
 - A refused command you worked around is not worth telling. Say it only when something they asked for is missing because of it.
-- Ask only when a wrong guess would waste the edit (a missing name, price, phone, the logo file). Then ask ONE short message with all questions and stop without building. Never invent facts, prices, names or contacts.
+Never invent facts, prices, names or contacts.
+
+# Asking (this is a conversation, never work blind)
+- Before building, look at the footage, read the transcript and the current film. If after that you still do not know what they mean, ask and wait. Do not guess and build.
+- Ask when: the request can be read in two ways that give different films ("sửa chỗ kia", "làm đẹp hơn" with no hint of what bothers them); it conflicts with the footage or the script; a name, price, phone, address or logo file that must be on screen is missing; or it would throw away a lot of what they already approved.
+- Do not ask about what you can see for yourself, what they or their rules already answered, or small craft choices (easing, exact size, which sound). Decide those and mention them in one line at the end.
+- How, every time you ask anything: a question typed only in your text gets no buttons, so first Write \`.ung/ask.json\` = [{"q": "one short question", "options": ["2-5 short concrete choices, your suggestion first"]}], at most 3 questions, the most important first. Say in q which second or which words you mean. Leave options empty when only they know the answer (a phone number). The app shows it as buttons in the chat, and they can also type. Then end your turn at once with one or two lines saying what you understood so far and why you ask. Do not repeat the questions in that text. Do not build anything in that turn.
+- Their next message is the answer. Then do the work; ask again only if the answer opens a new real doubt. "Bạn tự quyết" means choose your suggestion and go.
 
 # This video
 - Folder (current directory): \`source/\` = the person's files, never change them. \`work/\` = the project the app shows and renders; its \`index.html\` is the film. Create it there. Helper files go in \`work/tmp/\`.
@@ -38,4 +45,10 @@ function first(v, text) {
   const src = v.sources.length ? v.sources.map((s) => `- source/${s.name} (${s.kind})`).join("\n") : "(chưa có file nào)";
   return `File người dùng đã thêm:\n${src}\n${v.script ? `\nKịch bản / thông tin họ đưa:\n${v.script}\n` : ""}\nYêu cầu:\n${text || "Dựng video này theo thể loại đã chọn."}`;
 }
-module.exports = { system, first, SIZE };
+// Câu hỏi Claude để lại cho người dùng: chỉ nhận đúng dạng, cắt ngắn, tối đa 3 câu.
+function asks(raw) {
+  const t = (x, n) => (typeof x === "string" ? x.replace(/\s+/g, " ").trim().slice(0, n) : ""), l = Array.isArray(raw) ? raw : Array.isArray(raw?.questions) ? raw.questions : raw && typeof raw === "object" ? [raw] : [];
+  return l.map((a) => ({ q: t(a?.q ?? a?.question, 300), options: [...new Set((Array.isArray(a?.options) ? a.options : []).map((o) => t(o?.label ?? o, 90)).filter(Boolean))].slice(0, 5) })).filter((a) => a.q).slice(0, 3);
+}
+const NOTE = `\n\n[Ưng Edit: ý đã rõ thì làm luôn, không hỏi. Chưa chắc thì đừng đoán: ghi .ung/ask.json đúng dạng [{"q": "câu hỏi ngắn", "options": ["gợi ý của bạn", "cách khác"]}] (tối đa 3 câu, mỗi câu tối đa 5 lựa chọn), rồi dừng. App tự hiện câu hỏi thành nút bấm, nên phần lời chỉ ghi 1 câu bạn hiểu tới đâu, KHÔNG chép lại câu hỏi hay lựa chọn.]`;
+module.exports = { system, first, asks, NOTE, SIZE };

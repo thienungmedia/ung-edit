@@ -31,3 +31,5 @@ section.f{margin-bottom:30px}section.f>.t{display:flex;align-items:baseline;gap:
 #toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:30;max-width:400px}.toast{background:var(--p3);border:1px solid #3a5046;border-radius:10px;padding:11px 14px;user-select:text;overflow-wrap:anywhere}.toast.bad{background:var(--badbg);border-color:#6b3529;color:#ffd2c8}
 @media(max-width:1180px){.studio{grid-template-columns:minmax(0,1fr) 336px}body{grid-template-columns:214px 1fr}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 [hidden]{display:none!important}
+
+.askc{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:14px}.askq{display:flex;flex-direction:column;gap:8px}.askq b{font-weight:600}.opts{display:flex;flex-wrap:wrap;gap:6px}.opts .btn{white-space:normal;text-align:left;height:auto;min-height:32px;padding:7px 11px;line-height:1.35}.opts .btn.on{border-color:var(--ac,#7cc79a);background:#23402f}.askq input{width:100%}
