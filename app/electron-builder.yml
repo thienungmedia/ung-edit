@@ -1,5 +1,5 @@
 appId: vn.thienungmedia.ungedit
-productName: Ưng Edit
+productName: Ung Edit  # KHÔNG dấu: tên có "Ư" làm Electron sập ngay khi mở trên Mac
 copyright: © 2026 Thiên Ưng Media
 electronVersion: 45.8.2
 directories: { output: ../dist, buildResources: build }
@@ -15,6 +15,7 @@ mac:
   category: public.app-category.video
   identity: "-"
   hardenedRuntime: false
+  extendInfo: { CFBundleDisplayName: Ưng Edit }
   gatekeeperAssess: false
   icon: build/icon.png
   artifactName: Ung-Edit-${version}-mac-arm64.${ext}

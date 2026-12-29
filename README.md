@@ -13,7 +13,7 @@ Cần có thêm [Claude Code](https://code.claude.com/docs/en/setup) và một t
 
 ### Mở lần đầu
 App chưa có chứng thư của Apple và Microsoft nên máy sẽ cảnh báo.
-- **Mac:** kéo Ưng Edit vào Applications, mở một lần, rồi vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật → "Vẫn mở".
+- **Mac:** kéo "Ung Edit" vào Applications, mở một lần, rồi vào Cài đặt hệ thống → Quyền riêng tư & Bảo mật → "Vẫn mở".
 - **Windows:** bấm "More info" → "Run anyway".
 
 Chỉ tải từ trang này. Mã kiểm tra SHA-256 nằm trong ghi chú của từng bản.
