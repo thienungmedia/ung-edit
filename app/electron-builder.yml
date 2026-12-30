@@ -3,7 +3,7 @@ productName: Ung Edit  # KHÔNG dấu: tên có "Ư" làm Electron sập ngay kh
 copyright: © 2026 Thiên Ưng Media
 electronVersion: 45.8.2
 directories: { output: ../dist, buildResources: build }
-files: [main.js, preload.js, package.json, "lib/**", "renderer/**", "assets/**"]
+files: [boot.js, main.js, preload.js, package.json, "lib/**", "renderer/**", "assets/**"]
 npmRebuild: false
 extraResources:
   - { from: ../vendor/common, to: vendor-common, filter: ["**/*"] }

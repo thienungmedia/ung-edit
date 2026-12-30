@@ -1,11 +1,12 @@
 {
   "name": "ung-edit",
   "productName": "Ung Edit",
-  "version": "1.1.0",
-  "pack": 3,
+  "version": "1.2.0",
+  "pack": 4,
+  "shell": "1.2.0",
   "description": "Dựng phim nhanh bằng AI",
   "author": "Thiên Ưng Media",
-  "main": "main.js",
+  "main": "boot.js",
   "scripts": { "start": "electron .", "test": "node --test test/*.test.js" },
   "devDependencies": { "electron": "45.8.2", "electron-builder": "^26.0.0" }
 }

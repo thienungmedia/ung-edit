@@ -2,8 +2,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, protocol, Menu, Notification
 const path = require("node:path"), fs = require("node:fs"), { spawn, execFile } = require("node:child_process"), { Readable } = require("node:stream");
 const P = require("./lib/paths.js"), { Store, expand, read, write, safeName } = require("./lib/store.js"), V = require("./lib/versions.js"), C = require("./lib/claude.js"), { Learn } = require("./lib/learn.js"), PR = require("./lib/prompt.js"), GENRES = require("./lib/genres.js"), R = require("./lib/render.js"), T = require("./lib/timeline.js"), U = require("./lib/update.js");
 const RELEASES = "https://github.com/thienungmedia/ung-edit/releases/latest";
-if (process.env.UNG_USERDATA) app.setPath("userData", process.env.UNG_USERDATA);
-if (!app.requestSingleInstanceLock()) app.quit();
+const B = globalThis.UNG_BOOT, VERSION = require("./package.json").version; // boot.js đã chọn bộ mã này
 protocol.registerSchemesAsPrivileged([{ scheme: "ung", privileges: { standard: true, secure: true, stream: true, supportFetchAPI: true } }]);
 let win, L, env, store, learn, packs, cfg, cfgFile, account = null; const jobs = new Map(); // id video -> { kind, stop }
 const send = (m) => { if (win && !win.isDestroyed()) win.webContents.send("ung", m); };
@@ -12,6 +11,15 @@ const inside = (root, p) => { const r = path.relative(root, p); return r && !r.s
 const work = (id) => path.join(store.dir(id), "work"), hasFilm = (id) => fs.existsSync(path.join(work(id), "index.html"));
 const templates = () => read(path.join(packs.active().templates, "templates.json"), []);
 const pubAcc = (a) => ({ installed: a.installed, version: a.version, loggedIn: a.loggedIn, email: a.email, plan: a.plan });
+// Cập nhật: tự tải ở nền, xong thì báo; người dùng bấm một nút để mở lại, hoặc lần mở app sau tự dùng bản mới.
+let upd = null, looking = null;
+const lookUpdate = () => (looking ||= (async () => {
+  const m = await packs.check(app.getVersion()); if (!m) return upd; if (m.needApp) upd = { needApp: true, version: m.version, notes: m.notes };
+  else { const r = await packs.install(m, undefined, (f) => send({ t: "update", p: f })); upd = { ready: true, version: m.version, app: read(path.join(r.dir, "code", "package.json"), {}).version, notes: m.notes }; }
+  send({ t: "update", upd }); return upd;
+})().catch((e) => { send({ t: "update", upd }); throw e; }).finally(() => { looking = null; }));
+const autoUpdate = () => lookUpdate().catch((e) => console.error("cập nhật:", e.message));
+function news() { const v = packs.active().version, old = cfg.lastPack; if (v === old) return null; saveCfg({ lastPack: v }); return old && v > old ? read(path.join(packs.dir, String(v), "ok.json"), {}).notes || "" : null; }
 function videoOut(id) { const v = store.video(id); return { ...v, film: hasFilm(id), busy: jobs.get(id)?.kind || null, live: jobs.get(id)?.live || null }; }
 function serve(req) {
   const u = new URL(req.url), rel = decodeURIComponent(u.pathname).slice(1); let root;
@@ -71,7 +79,7 @@ async function saveHandEdit(id) { // chỉnh tay trong timeline -> phiên bản 
   const job = { kind: "preview" }; job.stop = () => R.stop(job); jobs.set(id, job); send({ t: "video", id }); try { return await newVersion(id, base ? `Chỉnh tay từ bản ${base}` : "Chỉnh tay trên timeline", job); } finally { jobs.delete(id); send({ t: "video", id }); }
 }
 const api = {
-  boot: async () => ({ cfg, genres: GENRES, templates: templates(), missing: P.missing(L), version: app.getVersion(), pack: packs.active().version, libraryName: path.basename(store.root), exportDir: cfg.exportDir }),
+  boot: async () => (B.ready(), { cfg, genres: GENRES, templates: templates(), missing: P.missing(L), news: news(), version: VERSION, pack: packs.active().version, libraryName: path.basename(store.root), exportDir: cfg.exportDir }),
   account: refreshAccount,
   projects: () => store.scan(), newProject: (n) => store.createProject(n), rename: (id, n) => store.rename(id, n),
   trash: async (id) => { const d = store.dir(id); for (const k of jobs.keys()) if (inside(d, store.dir(k)) || k === id) throw new Error("Đang có video được xử lý trong này. Dừng trước rồi xoá."); T.close(); await shell.trashItem(d); store.scan(); },
@@ -107,14 +115,15 @@ const api = {
     if (P.WIN) spawn("cmd.exe", ["/c", "start", "", b.endsWith(".js") ? L.node : b, ...(b.endsWith(".js") ? [b] : []), "auth", "login"], { detached: true, windowsHide: true });
     else { const f = path.join(app.getPath("userData"), "dang-nhap-claude.command"); fs.writeFileSync(f, `#!/bin/sh\nexec "${b.replace(/["$`\\]/g, "\\$&")}" auth login\n`, { mode: 0o755 }); shell.openPath(f); }
   },
-  checkUpdate: async () => { const m = await packs.check(app.getVersion()); return m && { version: m.version, notes: m.notes, needApp: !!m.needApp }; },
-  installUpdate: async () => { if (jobs.size) throw new Error("Đợi video đang xử lý xong rồi cập nhật."); const m = await packs.check(app.getVersion()); if (!m || m.needApp) return null; T.close(); await packs.install(m); setTimeout(() => win?.webContents.reload(), 1500); return { version: m.version, templates: templates() }; }, openReleases: () => shell.openExternal(RELEASES),
+  checkUpdate: () => lookUpdate(), restart: () => { if (jobs.size) throw new Error("Đang có video được xử lý. Xong việc đó rồi mở lại app, bản mới đã nằm sẵn trong máy."); T.close(); win.forced = true; app.relaunch(); app.quit(); },
+  openReleases: () => shell.openExternal(RELEASES),
 };
 function menu() { const mac = process.platform === "darwin"; Menu.setApplicationMenu(Menu.buildFromTemplate([...(mac ? [{ role: "appMenu" }] : []), { label: "Tệp", submenu: [{ label: "Dự án mới", accelerator: "CmdOrCtrl+N", click: () => send({ t: "menu", k: "new-project" }) }, { label: "Xuất video", accelerator: "CmdOrCtrl+E", click: () => send({ t: "menu", k: "export" }) }, { type: "separator" }, mac ? { role: "close", label: "Đóng" } : { role: "quit", label: "Thoát" }] }, { label: "Sửa", submenu: [{ role: "undo", label: "Hoàn tác" }, { role: "redo", label: "Làm lại" }, { type: "separator" }, { role: "cut", label: "Cắt" }, { role: "copy", label: "Chép" }, { role: "paste", label: "Dán" }, { role: "selectAll", label: "Chọn hết" }] }, { label: "Cửa sổ", submenu: [{ role: "minimize", label: "Thu nhỏ" }, { role: "togglefullscreen", label: "Toàn màn hình" }, ...(app.isPackaged ? [] : [{ role: "toggleDevTools" }])] }])); }
 app.whenReady().then(async () => {
-  const ud = app.getPath("userData"), dev = app.isPackaged ? null : path.resolve(__dirname, ".."); L = P.layout({ resources: process.resourcesPath, userData: ud, dev }); env = P.env(L); try { P.seedCache(L); } catch (e) { console.error(e); }
+  const ud = app.getPath("userData"), dev = app.isPackaged ? null : path.resolve(B.root, ".."); L = P.layout({ resources: process.resourcesPath, userData: ud, dev }); env = P.env(L); try { P.seedCache(L); } catch (e) { console.error(e); }
   cfgFile = path.join(ud, "cai-dat.json"); const vids = path.join(app.getPath("videos"), "Ung Edit"); cfg = { library: path.join(vids, "Dự án"), exportDir: path.join(vids, "Đã xuất"), model: "", welcomed: false, ...read(cfgFile, {}) }; if (process.env.UNG_LIBRARY) Object.assign(cfg, { library: path.join(process.env.UNG_LIBRARY, "Dự án"), exportDir: path.join(process.env.UNG_LIBRARY, "Đã xuất") });
-  store = new Store(cfg.library); learn = new Learn(path.join(ud, "hoc")); packs = new U.Packs(path.join(ud, "goi"), { version: require("./package.json").pack, skill: L.skillShipped, templates: L.templatesShipped });
+  store = new Store(cfg.library); learn = new Learn(path.join(ud, "hoc")); packs = new U.Packs(path.join(ud, "goi"), { version: B.shipped, skill: L.skillShipped, templates: L.templatesShipped }, undefined, B.version);
+  setTimeout(autoUpdate, 6000); setInterval(autoUpdate, 6 * 3600 * 1000);
   protocol.handle("ung", serve); nativeTheme.themeSource = "dark"; menu();
   win = new BrowserWindow({ width: 1440, height: 900, minWidth: 1024, minHeight: 660, backgroundColor: "#0d1311", title: "Ưng Edit", titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default", autoHideMenuBar: true, webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, sandbox: true, nodeIntegration: false } });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: "deny" }; }); win.webContents.on("will-navigate", (e, u) => { if (!u.startsWith("ung://app/")) e.preventDefault(); });

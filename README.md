@@ -27,7 +27,7 @@ Chỉ tải từ trang này. Mã kiểm tra SHA-256 nằm trong ghi chú của t
 - Chỉnh tay trên timeline
 - Thêm cả thư mục source một lần; kéo file vào khung chat để đính kèm theo tin nhắn
 - Xuất 720p/1080p/4K; 25/30/60 hình/giây; H.264, H.265, ProRes, ProRes nền trong suốt
-- Tự báo khi có kỹ năng, mẫu, giao diện mới; gói cập nhật có chữ ký số
+- Tự tải bản mới ở nền (vài MB), bấm một nút là app mở lại bằng bản mới; gói cập nhật có chữ ký số
 
 ## Quyền riêng tư
 Video nằm trên máy bạn. Lời nhắn, lời thoại đã chép ra và ảnh chụp khung hình được Claude Code gửi tới Claude để dựng, theo tài khoản của bạn. Ưng Edit không thấy mật khẩu Claude.
